@@ -9,8 +9,8 @@ public class MatrixMathematics {
 	 * This class a matrix utility class and cannot be instantiated.
 	 */
 	private MatrixMathematics(){}
-	
-	
+
+
 	/**
 	 * Determinant of a square matrix
 	 * The following function find the determinant in a recursively. 
@@ -25,7 +25,7 @@ public class MatrixMathematics {
 		if (matrix.size() == 1){
 			return matrix.getValueAt(0, 0);
 		}
-			
+
 		if (matrix.size()==2) {
 			return (matrix.getValueAt(0, 0) * matrix.getValueAt(1, 1)) - ( matrix.getValueAt(0, 1) * matrix.getValueAt(1, 0));
 		}
@@ -59,8 +59,8 @@ public class MatrixMathematics {
 		for (int i=0;i<matrix.getNrows();i++) {
 			if (i==excluding_row)
 				continue;
-				r++;
-				int c = -1;
+			r++;
+			int c = -1;
 			for (int j=0;j<matrix.getNcols();j++) {
 				if (j==excluding_col)
 					continue;
@@ -69,5 +69,22 @@ public class MatrixMathematics {
 		}
 		return mat;
 	}
-	
+
+
+	/**
+	 * Transpose of a matrix - Swap the columns with rows
+	 * @param matrix
+	 * @return
+	 */
+	public static Matrix transpose(Matrix matrix) {
+		Matrix transposedMatrix = new Matrix(matrix.getNcols(), matrix.getNrows());
+		for (int i=0;i<matrix.getNrows();i++) {
+			for (int j=0;j<matrix.getNcols();j++) {
+				transposedMatrix.setValueAt(j, i, matrix.getValueAt(i, j));
+			}
+		}
+		return transposedMatrix;
+	}
+
+
 }
